@@ -1,0 +1,112 @@
+# Index
+1. [Overview](#overview)
+2. [API](#api)
+    1. [Lighting module](#lighting-module)
+    2. [Aida64 module](#aida64-module)
+3. [Debugging](#debugging)
+
+# Overview
+Scripts are written in Lua and allow you to create new effects. Lua is a very easy to learn, dynamically typed language, meaning writing and testing scripts will be pretty straightforward even for newbies.
+
+Scripts are loaded from the 'Scripts' folder in the directory where you have saved MSIRGB. Any file with a .lua extension in that folder (subdirectories excluded) will be loaded. The name of the script that will appear on MSIRGB is the file name without extension. As a convention, you should use upper camel case and spaces between words for your file names, e.g. 'Hue Wheel', 'Single Colour', 'Edgy Rainbow'.
+
+Scripts, when enabled, run on Windows startup, so you don't have to enable them every time.
+
+It is recommended that scripts set all LED settings on startup because there are no guarantees on their state at that point.
+
+I'm open to pull requests/issues for new scripting functionality. 
+
+# API
+Scripts are loaded into a sandboxed Lua 5.2 environment with the following standard functions and packages:
+ - assert
+ - collectgarbage
+ - error
+ - print
+ - select
+ - type
+ - tonumber
+ - tostring
+ - next
+ - ipairs
+ - pairs
+ - string package
+ - table package
+ - math package
+ - bit32 package
+ - os time package
+
+Additionally, there is one extension function to the os package:
+```lua
+os.sleep(number ms)
+```
+This function pauses the Lua thread for the number of milliseconds specified in 'ms'. 'ms' must be a positive number. Execution stops if an invalid value is passed.
+
+## Lighting module
+The 'Lighting' module provides the API to control the LEDs. Here follows documentation for each function:
+#      
+```lua
+Lighting.SetAllEnabled(boolean enabled)
+```
+This function allows you to enable or disable the LEDs connected to the motherboard. As far as I know, this controls both motherboard and header LEDs.
+##  
+```lua
+Lighting.SetColour(number index, number r, number g, number b)
+```
+This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+##  
+```lua
+number, number, number Lighting.GetColour(number index)
+```
+This function gets the current colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. The function returns the R, G, B values in that order. Execution stops if 'index' is invalid.
+##  
+```lua
+boolean Lighting.SetBreathingModeEnabled(boolean enabled)
+```
+This function sets the state of the breathing mode. Breathing mode and flashing mode are exclusive, and the latter will override the former. If flashing mode is enabled at the time of the call, this function will fail and return false, otherwise it returns true. Any call to this function that succeeds automatically turns on the LEDs.
+##  
+```lua
+boolean Lighting.IsBreathingModeEnabled()
+```
+This function returns whether breathing mode is currently enabled.
+##  
+```lua
+Lighting.SetFlashingSpeed(number flashingSpeed)
+```
+This function sets the flashing mode speed. Valid values for 'flashingSpeed' range from 0 to 6, inclusive. A value of '0' means that flashing mode will be disabled. A value of '1' means fastest flashing, while a value of '6' means slowest flashing. This function will disable breathing mode if it was previously enabled. Execution stops if 'flashingSpeed' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+##  
+```lua
+number Lighting.GetFlashingSpeed()
+```
+This function returns the current flashing mode speed. Speeds are as described above for 'SetFlashingSpeed'.
+##  
+```lua
+Lighting.SetStepDuration(number stepDuration)
+```
+This function sets the value for step duration. Step duration is the interval of time between changes in any of the 4 chosen colours. It is in an arbitrary time unit. Valid values range from 0 to 511, inclusive. Execution stops if 'stepDuration' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+##  
+```lua
+number Lighting.GetStepDuration()
+```
+This function returns the current step duration.
+
+## Aida64 module
+The 'Aida64' module provides a way for scripts to communicate with AIDA64 and query hardware sensor and system data to create effects based on them. Some version of AIDA64 must be installed and running for this module to work. Here follows the documentation for each function from this module. Keep in mind that this module is only available starting in release 1.1.0.
+```lua
+boolean Aida64.IsInstalledAndRunning()
+```
+This function returns true if AIDA64 is installed and running, and false if not.
+##
+```lua
+number/boolean Aida64.GetSensorValue(string label)
+```
+This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
+
+Possible sensor labels:
+ field1 | field2
+ -------|--------
+ entry0 | entry1
+ entry2 | entry3
+ entry4 | entry5
+
+# Debugging
+In order to debug scripts, you can click on 'Open script log' in the 'Scripts' group to open the script log containing errors, warnings and other information from the script. The script can also call 'print' to print information to the log.
