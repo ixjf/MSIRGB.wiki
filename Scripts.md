@@ -102,11 +102,37 @@ number/boolean Aida64.GetSensorValue(string label)
 This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
 
 Possible sensor labels:
- field1 | field2
- -------|--------
- entry0 | entry1
- entry2 | entry3
- entry4 | entry5
+
+| Label (in regex pattern) | Sensor |
+| ----- | ------ |
+| SCPUCLK | CPU Clock (MHz) |
+| SCC-1-([1-9][0-9]*) | CPU Core #n Clock (MHz), where n is the regex pattern that matches any positive integer without leading zeros. Example: SCC-1-1 for core #1, SCC-1-2 for core #2, ... |
+| SMEMCLK | Memory Clock (MHz) |
+| SCPUUTI | CPU Utilization (percentage) |
+| SCPU([1-9][0-9]*)UTI | CPU n Utilization (percentage), where n is the regex pattern that matches any positive integer without leading zeros. Example: SCPU1UTI for CPU #1 |
+| SMEMUTI | Memory Utilization (percentage) |
+| SVIRTMEMUTI | Virtual Memory Utilization (percentage) |
+| SDSK([1-9][0-9]*)ACT | Disk n Activity (percentage), where n is the regex pattern that matches any positive integer without leading zeros. Example: SDSK1ACT for disk #1 |
+| SGPU([1-9][0-9]*)CLK | GPU n Clock (MHz), where n is the regex pattern that matches any positive integer without leading zeros. Example: SGPU1CLK for GPU #1 |
+| SGPU([1-9][0-9]*)MEMCLK | GPU n Memory Clock (MHz), where n is the regex pattern that matches any positive integer without leading zeros. Example: SGPU1MEMCLK for GPU #1 |
+| SGPU([1-9][0-9]*)UTI | GPU n Utilization (percentage), where n is the regex pattern that matches any positive integer without leading zeros. Example: SGPU1UTI for GPU #1 |
+| SVMEMUSAGE | Video Memory Utilization (percentage) |
+| SGPU([1-9][0-9]*)USEDDEMEM | GPU n Used Dedicated Memory (MB), where n is the regex pattern that matches any positive integer without leading zeros. Example: SGPU1USEDDEMEM for GPU #1 |
+| SGPU([1-9][0-9]*)USEDDYMEM | GPU n Used Dynamic Memory (MB), where n is the regex pattern that matches any positive integer without leading zeros. Example: SGPU1USEDDYMEM for GPU #1 |
+| TMOBO | Motherboard temperature (degree celsius) |
+| TCPU | CPU temperature (degree celsius) |
+| TCPUDIO | CPU Diode temperature (degree celsius) |
+| TGPU([1-9][0-9]*)DIO | GPU n Diode temperature (degree celsius), where n is the regex pattern that matches any positive integer without leading zeros. Example: TGPU1DIO for GPU #1 |
+| THDD([1-9][0-9]*) | HDD temperature (degree celsius), where n is the regex pattern that matches any positive integer without leading zeros. Example: THDD1 for HDD #1. This label is **not** supported on trial versions of AIDA64. |
+| FCPU | CPU fan speed (RPM) |
+| FCHA([1-9][0-9]*) | Chassis n fan speed (RPM), where n is the regex pattern that matches any positive integer without leading zeros. Example: FCHA1 for chassis fan #1 |
+| FGPU([1-9][0-9]*) | GPU n fan speed (RPM), where n is the regex pattern that matches any positive integer without leading zeros. Example: FGPU1 for GPU fan #1 |
+| VCPU | CPU Core voltage (V). This label is **not** supported on trial versions of AIDA64. |
+| VGPU([1-9][0-9]*) | GPU n Core voltage (V), where n is the regex pattern that matches any positive integer without leading zeros. Example: VGPU1 for GPU #1 |
+| PCPUPKG | CPU Package power comsumption (W) |
+| PCPUVDD | CPU VDD power comsumption (W) |
+| PCPUVDDNB | CPU VDDNB power comsumption (W) |
+| PGPU([1-9][0-9]*)TDPP | GPU n power comsumption (percentage, in relation to TDP), where n is the regex pattern that matches any positive integer without leading zeros. Example: PGPU1TDPP for GPU #1 |
 
 # Debugging
 In order to debug scripts, you can click on 'Open script log' in the 'Scripts' group to open the script log containing errors, warnings and other information from the script. The script can also call 'print' to print information to the log.
