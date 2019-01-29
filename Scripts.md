@@ -90,11 +90,11 @@ number Lighting.GetStepDuration()
 This function returns the current step duration.
 
 ## Aida64 module
-The 'Aida64' module provides a way for scripts to communicate with AIDA64 and query hardware sensor and system data to create effects based on them. Some version of AIDA64 must be installed and running for this module to work. Here follows the documentation for each function from this module. Keep in mind that this module is only available starting in release 1.1.0.
+The 'Aida64' module provides a way for scripts to communicate with AIDA64 and query hardware sensor and system data to create effects based on them. Some version of AIDA64 must be installed and running for this module to work, and "Enable writing sensor values to WMI" must be enabled under "External Applications" in AIDA64 preferences. Here follows the documentation for each function from this module. Keep in mind that this module is only available starting in release 1.1.0.
 ```lua
 boolean Aida64.IsInstalledAndRunning()
 ```
-This function returns true if AIDA64 is installed and running, and false if not.
+This function returns true if AIDA64 is installed and running, and false if not. It also returns false if writing sensor values to WMI is not enabled in AIDA64.
 ##
 ```lua
 number/boolean Aida64.GetSensorValue(string label)
