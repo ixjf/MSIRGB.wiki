@@ -50,6 +50,16 @@ Lighting.SetAllEnabled(boolean enabled)
 This function allows you to enable or disable the LEDs connected to the motherboard. As far as I know, this controls both motherboard and header LEDs.
 ##  
 ```lua
+bool Lighting.BatchBegin()
+```
+**(Release 1.1.0 onwards)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. Batching calls is encouraged. This function returns true if it successfully started batching calls, and false if it is already batching calls.
+##
+```lua
+bool Lighting.BatchEnd()
+```
+**(Release 1.1.0 onwards)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. See `Lighting.BatchBegin` for why it's encouraged to use this function. This function returns true if it successfully disabled batching and committed changes, and false if batching calls was not enabled.
+##
+```lua
 Lighting.SetColour(number index, number r, number g, number b)
 ```
 This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
@@ -94,12 +104,12 @@ The 'Aida64' module provides a way for scripts to communicate with AIDA64 and qu
 ```lua
 boolean Aida64.IsInstalledAndRunning()
 ```
-This function returns true if AIDA64 is installed and running, and false if not. It also returns false if writing sensor values to WMI is not enabled in AIDA64.
+**(Release 1.1.0 onwards)** This function returns true if AIDA64 is installed and running, and false if not. It also returns false if writing sensor values to WMI is not enabled in AIDA64.
 ##
 ```lua
 number/boolean Aida64.GetSensorValue(string label)
 ```
-This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
+**(Release 1.1.0 onwards)** This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
 
 Possible sensor labels:
 
