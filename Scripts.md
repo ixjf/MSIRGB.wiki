@@ -50,12 +50,12 @@ Lighting.SetAllEnabled(boolean enabled)
 This function allows you to enable or disable the LEDs connected to the motherboard. As far as I know, this controls both motherboard and header LEDs.
 ##  
 ```lua
-bool Lighting.BatchBegin()
+boolean Lighting.BatchBegin()
 ```
 **(Release 1.1.0 onwards)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. Batching calls is encouraged. This function returns true if it successfully started batching calls, and false if it is already batching calls.
 ##
 ```lua
-bool Lighting.BatchEnd()
+boolean Lighting.BatchEnd()
 ```
 **(Release 1.1.0 onwards)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. See `Lighting.BatchBegin` for why it's encouraged to use this function. This function returns true if it successfully disabled batching and committed changes, and false if batching calls was not enabled.
 ##
