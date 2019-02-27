@@ -47,12 +47,12 @@ The 'Lighting' module provides the API to control the LEDs. Here follows documen
 ```lua
 Lighting.SetAllEnabled(boolean enabled)
 ```
-This function allows you to enable or disable the LEDs connected to the motherboard. As far as I know, this controls both motherboard and header LEDs.
+**(Introduced in: 1.0.0)** This function allows you to enable or disable the LEDs connected to the motherboard. As far as I know, this controls both motherboard and header LEDs.
 ##  
 ```lua
 boolean Lighting.BatchBegin()
 ```
-**(Release 1.1.0 onwards)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. 
+**(Introduced in: 1.1.0)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. 
 
 Batching calls is encouraged. 
 
@@ -63,7 +63,7 @@ This function returns true if it successfully started batching calls, and false 
 ```lua
 boolean Lighting.BatchEnd()
 ```
-**(Release 1.1.0 onwards)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. 
+**(Introduced in: 1.1.0)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. 
 
 See `Lighting.BatchBegin` for why it's encouraged to use this function. 
 
@@ -74,56 +74,56 @@ This function returns true if it successfully disabled batching and committed ch
 ```lua
 Lighting.SetColour(number index, number r, number g, number b)
 ```
-This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
 
 **(Release 2.0.0 onwards)** This function no longer accepts values between 0 and 255. Previously these values were converted to a 12-bit colour internally, but from 2.0.0 onwards this no longer happens. The function will now only accept values between 0 and 15 (0x0 to 0xf), i.e. which fit in 4 bits.
 ##  
 ```lua
 number, number, number Lighting.GetColour(number index)
 ```
-This function gets the current colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. The function returns the R, G, B values in that order. Execution stops if 'index' is invalid.
+**(Introduced in: 1.0.0)** This function gets the current colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. The function returns the R, G, B values in that order. Execution stops if 'index' is invalid.
 ##  
 ```lua
 boolean Lighting.SetBreathingModeEnabled(boolean enabled)
 ```
-This function sets the state of the breathing mode. Breathing mode and flashing mode are exclusive, and the latter will override the former. If flashing mode is enabled at the time of the call, this function will fail and return false, otherwise it returns true. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the state of the breathing mode. Breathing mode and flashing mode are exclusive, and the latter will override the former. If flashing mode is enabled at the time of the call, this function will fail and return false, otherwise it returns true. Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 boolean Lighting.IsBreathingModeEnabled()
 ```
-This function returns whether breathing mode is currently enabled.
+**(Introduced in: 1.0.0)** This function returns whether breathing mode is currently enabled.
 ##  
 ```lua
 Lighting.SetFlashingSpeed(number flashingSpeed)
 ```
-This function sets the flashing mode speed. Valid values for 'flashingSpeed' range from 0 to 6, inclusive. A value of '0' means that flashing mode will be disabled. A value of '1' means fastest flashing, while a value of '6' means slowest flashing. This function will disable breathing mode if it was previously enabled. Execution stops if 'flashingSpeed' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the flashing mode speed. Valid values for 'flashingSpeed' range from 0 to 6, inclusive. A value of '0' means that flashing mode will be disabled. A value of '1' means fastest flashing, while a value of '6' means slowest flashing. This function will disable breathing mode if it was previously enabled. Execution stops if 'flashingSpeed' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 number Lighting.GetFlashingSpeed()
 ```
-This function returns the current flashing mode speed. Speeds are as described above for 'SetFlashingSpeed'.
+**(Introduced in: 1.0.0)** This function returns the current flashing mode speed. Speeds are as described above for 'SetFlashingSpeed'.
 ##  
 ```lua
 Lighting.SetStepDuration(number stepDuration)
 ```
-This function sets the value for step duration. Step duration is the interval of time between changes in any of the 4 chosen colours. It is in an arbitrary time unit. Valid values range from 0 to 511, inclusive. Execution stops if 'stepDuration' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the value for step duration. Step duration is the interval of time between changes in any of the 4 chosen colours. It is in an arbitrary time unit. Valid values range from 0 to 511, inclusive. Execution stops if 'stepDuration' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 number Lighting.GetStepDuration()
 ```
-This function returns the current step duration.
+**(Introduced in: 1.0.0)** This function returns the current step duration.
 
 ## Aida64 module
 The 'Aida64' module provides a way for scripts to communicate with AIDA64 and query hardware sensor and system data to create effects based on them. Some version of AIDA64 must be installed and running for this module to work, and "Enable writing sensor values to WMI" must be enabled under "External Applications" in AIDA64 preferences. Here follows the documentation for each function from this module. Keep in mind that this module is only available starting in release 1.1.0.
 ```lua
 boolean Aida64.IsInstalledAndRunning()
 ```
-**(Release 1.1.0 onwards)** This function returns true if AIDA64 is installed and running, and false if not. It also returns false if writing sensor values to WMI is not enabled in AIDA64.
+**(Introduced in: 1.1.0)** This function returns true if AIDA64 is installed and running, and false if not. It also returns false if writing sensor values to WMI is not enabled in AIDA64.
 ##
 ```lua
 number/boolean Aida64.GetSensorValue(string label)
 ```
-**(Release 1.1.0 onwards)** This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
+**(Introduced in: 1.1.0)** This function returns the value (as a number) associated to some sensor label. Possible sensor labels are immediately below. If the label is not valid or AIDA64 is not running, execution of the script stops. If you're running a trial version of AIDA64 and the sensor label is not available in that version, or the label is valid but does not apply to this specific hardware (for instance, CPU core info for core > number of cores of your CPU), this function returns false.
 
 Possible sensor labels:
 
