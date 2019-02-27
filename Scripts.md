@@ -74,19 +74,37 @@ This function returns true if it successfully disabled batching and committed ch
 ```lua
 Lighting.SetColour(number index, number r, number g, number b)
 ```
-**(Introduced in: 1.0.0)** This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the colour of one of the 4 built-in colours. 
+
+'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. 
+
+Execution stops if any of the arguments is invalid. 
+
+Any call to this function that succeeds automatically turns on the LEDs.
 
 **(Release 2.0.0 onwards)** This function no longer accepts values between 0 and 255. Previously these values were converted to a 12-bit colour internally, but from 2.0.0 onwards this no longer happens. The function will now only accept values between 0 and 15 (0x0 to 0xf), i.e. which fit in 4 bits.
 ##  
 ```lua
 number, number, number Lighting.GetColour(number index)
 ```
-**(Introduced in: 1.0.0)** This function gets the current colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. The function returns the R, G, B values in that order. Execution stops if 'index' is invalid.
+**(Introduced in: 1.0.0)** This function gets the current colour of one of the 4 built-in colours. 
+
+'index' can be a number between 1 and 4, inclusive. 
+
+The function returns the R, G, B values (0-255) in that order. 
+
+Execution stops if 'index' is invalid.
+
+**(Release 2.0.0 onwards)**: This function no longer returns values in the range 0-255. Instead, it returns values in the range 0 to 15. See documentation for `Lighting.SetColour` for details.
 ##  
 ```lua
 boolean Lighting.SetBreathingModeEnabled(boolean enabled)
 ```
-**(Introduced in: 1.0.0)** This function sets the state of the breathing mode. Breathing mode and flashing mode are exclusive, and the latter will override the former. If flashing mode is enabled at the time of the call, this function will fail and return false, otherwise it returns true. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the state of the breathing mode. 
+
+Breathing mode and flashing mode are exclusive, and the latter will override the former. If flashing mode is enabled at the time of the call, this function will fail and return false, otherwise it returns true. 
+
+Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 boolean Lighting.IsBreathingModeEnabled()
@@ -96,7 +114,15 @@ boolean Lighting.IsBreathingModeEnabled()
 ```lua
 Lighting.SetFlashingSpeed(number flashingSpeed)
 ```
-**(Introduced in: 1.0.0)** This function sets the flashing mode speed. Valid values for 'flashingSpeed' range from 0 to 6, inclusive. A value of '0' means that flashing mode will be disabled. A value of '1' means fastest flashing, while a value of '6' means slowest flashing. This function will disable breathing mode if it was previously enabled. Execution stops if 'flashingSpeed' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the flashing mode speed. 
+
+Valid values for 'flashingSpeed' range from 0 to 6, inclusive. A value of '0' means that flashing mode will be disabled. A value of '1' means fastest flashing, while a value of '6' means slowest flashing. 
+
+This function will disable breathing mode if it was previously enabled. 
+
+Execution stops if 'flashingSpeed' is invalid. 
+
+Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 number Lighting.GetFlashingSpeed()
@@ -106,7 +132,15 @@ number Lighting.GetFlashingSpeed()
 ```lua
 Lighting.SetStepDuration(number stepDuration)
 ```
-**(Introduced in: 1.0.0)** This function sets the value for step duration. Step duration is the interval of time between changes in any of the 4 chosen colours. It is in an arbitrary time unit. Valid values range from 0 to 511, inclusive. Execution stops if 'stepDuration' is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+**(Introduced in: 1.0.0)** This function sets the value for step duration. 
+
+Step duration is the interval of time between changes in any of the 4 chosen colours. 
+
+It is in an arbitrary time unit. Valid values range from 0 to 511, inclusive. 
+
+Execution stops if 'stepDuration' is invalid. 
+
+Any call to this function that succeeds automatically turns on the LEDs.
 ##  
 ```lua
 number Lighting.GetStepDuration()
