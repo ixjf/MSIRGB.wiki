@@ -52,17 +52,31 @@ This function allows you to enable or disable the LEDs connected to the motherbo
 ```lua
 boolean Lighting.BatchBegin()
 ```
-**(Release 1.1.0 onwards)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. Batching calls is encouraged. This function returns true if it successfully started batching calls, and false if it is already batching calls.
+**(Release 1.1.0 onwards)** A call to this function enables batching of updates to the LEDs. After calling it, any update to the LEDs is stored and only applied when `Lighting.BatchEnd` is called. This allows for optimizing the number of driver calls, and therefore, the performance of the script. 
+
+Batching calls is encouraged. 
+
+This function returns true if it successfully started batching calls, and false if it is already batching calls.
+
+**(Release 2.0.0 onwards)** This function no longer returns. If `BatchBegin` is called incorrectly, execution of the script is stopped and an error is thrown. The correct signature of this function is: `Lighting.BatchBegin()`.
 ##
 ```lua
 boolean Lighting.BatchEnd()
 ```
-**(Release 1.1.0 onwards)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. See `Lighting.BatchBegin` for why it's encouraged to use this function. This function returns true if it successfully disabled batching and committed changes, and false if batching calls was not enabled.
+**(Release 1.1.0 onwards)** A call to this function disables batching of updates to the LEDs. A call to this function commits all updates to the LEDs after `Lighting.BatchBegin` was called. 
+
+See `Lighting.BatchBegin` for why it's encouraged to use this function. 
+
+This function returns true if it successfully disabled batching and committed changes, and false if batching calls was not enabled.
+
+**(Release 2.0.0 onwards)** This function no longer returns. If `BatchEnd` is called incorrectly, execution of the script is stopped and an error is thrown. The correct signature of this function is: `Lighting.BatchEnd()`.
 ##
 ```lua
 Lighting.SetColour(number index, number r, number g, number b)
 ```
 This function sets the colour of one of the 4 built-in colours. 'index' can be a number between 1 and 4, inclusive. 'r', 'g', 'b' are the R, G, B values between 0 and 255. Execution stops if any of the arguments is invalid. Any call to this function that succeeds automatically turns on the LEDs.
+
+**(Release 2.0.0 onwards)** This function no longer accepts values between 0 and 255. Previously these values were converted to a 12-bit colour internally, but from 2.0.0 onwards this no longer happens. The function will now only accept values between 0 and 15 (0x0 to 0xf), i.e. which fit in 4 bits.
 ##  
 ```lua
 number, number, number Lighting.GetColour(number index)
