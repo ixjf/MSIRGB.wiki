@@ -2,6 +2,7 @@
 1. [Overview](#overview)
 2. [API](#api)
     1. [Lighting module](#lighting-module)
+        1. [ColourUtils module](#colour-utils-module)
     2. [Aida64 module](#aida64-module)
 3. [Debugging](#debugging)
 
@@ -146,6 +147,15 @@ Any call to this function that succeeds automatically turns on the LEDs.
 number Lighting.GetStepDuration()
 ```
 **(Introduced in: 1.0.0)** This function returns the current step duration.
+
+### ColourUtils module
+This module implements often-used utilities for dealing with different colour spaces.
+```lua
+number, number, number Lighting.ColourUtils.HSVtoRGB(number hue, number saturation, number value)
+```
+**(Will be introduced in: 2.1.0)** This function converts a colour in HSV colour space to RGB. `hue`, `saturation`, and `value` are in the range [0, 1], and it returns RGB values also in the range [0, 1]. 
+
+If one or more arguments are invalid, script execution is stopped and an error is printed on the script log.
 
 ## Aida64 module
 The 'Aida64' module provides a way for scripts to communicate with AIDA64 and query hardware sensor and system data to create effects based on them. Some version of AIDA64 must be installed and running for this module to work, and "Enable writing sensor values to WMI" must be enabled under "External Applications" in AIDA64 preferences. Here follows the documentation for each function from this module. Keep in mind that this module is only available starting in release 1.1.0.
