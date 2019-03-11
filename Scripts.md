@@ -148,7 +148,7 @@ number Lighting.GetStepDuration()
 ```
 **(Introduced in: 1.0.0)** This function returns the current step duration.
 
-### ColourUtils module
+## ColourUtils module
 This module implements often-used utilities for dealing with different colour spaces.
 ```lua
 number, number, number Lighting.ColourUtils.HSVtoRGB(number hue, number saturation, number value)
