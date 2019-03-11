@@ -2,7 +2,7 @@
 1. [Overview](#overview)
 2. [API](#api)
     1. [Lighting module](#lighting-module)
-        1. [ColourUtils module](#colour-utils-module)
+        1. [ColourUtils module](#colourutils-module)
     2. [Aida64 module](#aida64-module)
 3. [Debugging](#debugging)
 
