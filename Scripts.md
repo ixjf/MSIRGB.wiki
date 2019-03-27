@@ -153,7 +153,7 @@ This module implements often-used utilities for dealing with different colour sp
 ```lua
 number, number, number Lighting.ColourUtils.HSVtoRGB(number hue, number saturation, number value)
 ```
-**(Will be introduced in: 2.1.0)** This function converts a colour in HSV colour space to RGB. `hue`, `saturation`, and `value` are in the range [0, 1], and it returns RGB values also in the range [0, 1]. 
+**(Introduced in: 2.1.0)** This function converts a colour in HSV colour space to RGB. `hue`, `saturation`, and `value` are in the range [0, 1], and it returns RGB values also in the range [0, 1]. 
 
 If one or more arguments are invalid, script execution is stopped and an error is printed on the script log.
 
