@@ -18,23 +18,7 @@ It is recommended that scripts set all LED settings on startup because there are
 I'm open to pull requests/issues for new scripting functionality. 
 
 # API
-Scripts are loaded into a sandboxed Lua 5.2 environment with the following standard functions and packages:
- - assert
- - collectgarbage
- - error
- - print
- - select
- - type
- - tonumber
- - tostring
- - next
- - ipairs
- - pairs
- - string package
- - table package
- - math package
- - bit32 package
- - os time package
+Scripts are loaded into a Lua 5.2 environment with all of its modules loaded. This means you can use, e.g., *require* to load third-party code (like Lua bindings for C code) to improve your scripts.
 
 Additionally, there is one extension function to the os package:
 ```lua
