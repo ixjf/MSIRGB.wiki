@@ -81,7 +81,44 @@ The function returns the R, G, B values (0-255) in that order.
 Execution stops if 'index' is invalid.
 
 **(Release 2.0.0 onwards)**: This function no longer returns values in the range 0-255. Instead, it returns values in the range 0 to 15. See documentation for `Lighting.SetColour` for details.
-##  
+##
+```lua
+bool Lighting.GetDefaultColourChannelsInvertedSetting()
+```
+**(Introduced in: 2.4.0)** This function returns the default setting for whether colour channels are inverted for this motherboard by default.
+
+Returns a boolean, where `true` means all 3 channels are inverted, and `false` where none is.
+##
+```lua
+void Lighting.SetRChannelInverted(boolean inverted)
+```
+**(Introduced in: 2.4.0)** This function inverts the R channel on the chip. This allows you to get more vivid colours.
+##
+```lua
+void Lighting.SetGChannelInverted(boolean inverted)
+```
+**(Introduced in: 2.4.0)** This function inverts the G channel on the chip. This allows you to get more vivid colours.
+##
+```lua
+void Lighting.SetBChannelInverted(boolean inverted)
+```
+**(Introduced in: 2.4.0)** This function inverts the B channel on the chip. This allows you to get more vivid colours.  
+##
+```lua
+boolean Lighting.IsRChannelInverted()
+```
+**(Introduced in: 2.4.0)** This function returns whether the R channel is currently inverted.
+##
+```lua
+boolean Lighting.IsGChannelInverted()
+```
+**(Introduced in: 2.4.0)** This function returns whether the G channel is currently inverted.
+##
+```lua
+boolean Lighting.IsBChannelInverted()
+```
+**(Introduced in: 2.4.0)** This function returns whether the B channel is currently inverted.
+##
 ```lua
 boolean Lighting.SetBreathingModeEnabled(boolean enabled)
 ```
